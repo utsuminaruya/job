@@ -1,7 +1,18 @@
-import React, { useMemo, useState, useEffect } from 'react'
-import { Globe2, Briefcase, MapPin, Languages, CheckCircle2, Sparkles, Building2, Phone, Mail, LineChart, BadgeCheck } from 'lucide-react'
+import React, { useMemo, useState, useEffect } from "react";
+import { Globe2, Briefcase, MapPin, Languages, CheckCircle2, Building2, Phone, Mail } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-// ===== 初期求人（ここにコピペ追加してください） =====
+// ==========================================================
+// JP/VN Minimal Job Board — Brighter medical theme
+// 想定: 日本の求人を探すベトナム人 / 言語: JA & VI
+// 仕様: デザイン重視・機能最小。求人は initialJobs にコピペ追加。
+// ==========================================================
+
+// 1) ここに求人をコピペ追加してください
 const initialJobs = [
   {
     id: "job-001",
@@ -14,62 +25,12 @@ const initialJobs = [
     salary_ja: "月給 240,000〜290,000円",
     salary_vi: "Lương 240,000–290,000 yên/tháng",
     visa_friendly: true,
-    hotline: "+81-90-1234-5678",
-    email: "apply@mediflow.jp",
+    hotline: "042-716-0218",
+    email: "mediflow1002@gmail.com",
     line: "https://lin.ee/vjwhNHU",
     desc_ja: "仕事内容: 入浴・食事・排泄介助、記録。シフト制。OJTあり。",
-    desc_vi: "Nội dung: hỗ trợ tắm/ăn/vệ sinh, ghi chép. Làm theo ca. Có OJT."
-  },{
-  id: "job-003",                        // 重複しないID（半角）
-  title_ja: "介護職(特定技能)",
-  title_vi: "Nhân viên chăm sóc (Kỹ năng đặc định)",
-  company: "施設名",
-  city_ja: "東京都・○○区",
-  city_vi: "Quận ○○, Tokyo",
-  tags: ["特定技能","介護","JLPT N3+","寮あり"],  // 日本語でOK（'JLPT'を含めるとフィルタに引っかかる）
-  salary_ja: "月給 230,000〜280,000円",
-  salary_vi: "Lương 230,000–280,000 yên/tháng",
-  visa_friendly: true,                  // ビザ支援ありなら true
-  hotline: "+81-90-0000-0000",
-  email: "apply@example.com",
-  line: "https://lin.ee/xxxx",          // LINE導線は必ず入れる
-  desc_ja: "仕事内容: ……",
-  desc_vi: "Nội dung: ……"
-},
-{
-  id: "job-003",
-  title_ja: "介護福祉士（正社員）",
-  title_vi: "Điều dưỡng viên phúc lợi (Nhân viên chính thức)",
-  company: "みらいケアホーム武蔵野",
-  city_ja: "東京都・武蔵野市",
-  city_vi: "TP. Musashino, Tokyo",
-  tags: ["介護","正社員","JLPT N2","夜勤あり"],
-  salary_ja: "月給 270,000〜320,000円（夜勤手当含む）",
-  salary_vi: "Lương 270,000–320,000 yên/tháng (có phụ cấp ca đêm)",
-  visa_friendly: true,
-  hotline: "+81-90-2222-3333",
-  email: "apply@mirai.example.jp",
-  line: "https://lin.ee/vjwhNHU",
-  desc_ja: "食事・入浴・排泄介助、記録。夜勤月4回程度。住宅手当あり。",
-  desc_vi: "Hỗ trợ ăn/tắm/vệ sinh, ghi chép. Ca đêm ~4 lần/tháng. Có trợ cấp nhà ở."
-},
-{
-  id: "job-004",
-  title_ja: "訪問介護（運転できる方歓迎）",
-  title_vi: "Chăm sóc tại nhà (ưu tiên biết lái xe)",
-  company: "ケアサポート横浜",
-  city_ja: "神奈川県・横浜市",
-  city_vi: "TP. Yokohama, Kanagawa",
-  tags: ["介護","日勤のみ","JLPT N3+","運転歓迎"],
-  salary_ja: "時給 1,400〜1,900円 + 交通費",
-  salary_vi: "Lương giờ 1,400–1,900 yên + phí đi lại",
-  visa_friendly: true,
-  hotline: "+81-90-7777-8888",
-  email: "entry@yokocare.example.jp",
-  line: "https://lin.ee/vjwhNHU",
-  desc_ja: "ご自宅訪問での生活支援。日勤のみ／シフト相談可。未経験可（研修有）。",
-  desc_vi: "Hỗ trợ sinh hoạt tại nhà. Chỉ ca ngày / có thể đổi ca. Không yêu cầu kinh nghiệm (được đào tạo)."
-},
+    desc_vi: "Nội dung: hỗ trợ tắm/ăn/vệ sinh, ghi chép. Làm theo ca. Có OJT.",
+  },
   {
     id: "job-002",
     title_ja: "訪問介護スタッフ",
@@ -81,20 +42,20 @@ const initialJobs = [
     salary_ja: "時給 1,300〜1,800円 + 交通費",
     salary_vi: "Lương giờ 1,300–1,800 yên + phí đi lại",
     visa_friendly: true,
-    hotline: "+81-90-8888-0000",
-    email: "hello@care.example.jp",
+    hotline: "042-716-0218",
+    email: "mediflow1002@gmail.com",
     line: "https://lin.ee/vjwhNHU",
     desc_ja: "仕事内容: ご自宅へ訪問し生活支援。日本語会話できる方。",
-    desc_vi: "Nội dung: thăm nhà hỗ trợ sinh hoạt. Yêu cầu giao tiếp tiếng Nhật."
-  }
-]
+    desc_vi: "Nội dung: thăm nhà hỗ trợ sinh hoạt. Yêu cầu giao tiếp tiếng Nhật.",
+  },
+];
 
-// ===== UI辞書 =====
+// 2) 多言語テキスト辞書 (UI)
 const UI = {
   ja: {
-    brand: "Mediflow Jobs",
-    heroTitle: "外国人介護士のためのミニマル求人",
-    heroBody: "シンプルで見やすい、信頼できる情報だけ。東京・神奈川中心に随時更新。",
+    brand: "Mediflow",
+    heroTitle: "医療・介護求人",
+    heroBody: "明るく見やすい。信頼できる情報をシンプルに。",
     searchPlaceholder: "キーワードで探す (例: 介護, N3, 寮あり)",
     visaFriendly: "ビザ支援あり",
     salary: "給与",
@@ -107,17 +68,13 @@ const UI = {
     lang: "言語",
     ja: "日本語",
     vi: "ベトナム語",
-    unique: "独自ポイント",
-    unique1: "超シンプル: 求人に集中",
-    unique2: "二言語ワンタップ切替",
-    unique3: "“特定技能/JLPT”タグで直感検索",
     footer: "© Mediflow — 外国人と日本企業の懸け橋",
   },
   vi: {
-    brand: "Mediflow Jobs",
-    heroTitle: "Bảng tin việc làm tối giản cho điều dưỡng viên",
-    heroBody: "Gọn gàng, dễ nhìn, chỉ thông tin đáng tin cậy. Tập trung khu vực Tokyo & Kanagawa.",
-    searchPlaceholder: "Tìm theo từ khóa (VD: Kaigo, N3, có ký túc)",
+    brand: "Mediflow",
+    heroTitle: "Việc làm y tế & điều dưỡng",
+    heroBody: "Sáng sủa, dễ nhìn. Thông tin đáng tin, trình bày gọn.",
+    searchPlaceholder: "Tìm theo từ khóa (VD: Kaigo, N3, ký túc)",
     visaFriendly: "Hỗ trợ visa",
     salary: "Lương",
     city: "Nơi làm việc",
@@ -129,79 +86,64 @@ const UI = {
     lang: "Ngôn ngữ",
     ja: "Tiếng Nhật",
     vi: "Tiếng Việt",
-    unique: "Điểm khác biệt",
-    unique1: "Siêu tối giản: tập trung vào việc làm",
-    unique2: "Chuyển đổi 2 ngôn ngữ 1 chạm",
-    unique3: "Thẻ 'Kỹ năng đặc định/JLPT' để tìm nhanh",
     footer: "© Mediflow — Cầu nối giữa lao động nước ngoài và doanh nghiệp Nhật",
   },
-}
+};
 
-// ---- ちいさなランタイム・テスト（簡易） ----
+// ---- 軽い自己診断（開発用） ----
 function devRuntimeTests() {
   try {
-    console.assert(UI.ja && UI.vi, "UIの二言語辞書が存在するべき")
-    console.assert(Array.isArray(initialJobs) && initialJobs.length > 0, "initialJobs は1件以上必要")
-    const icons = [Briefcase, Languages, LineChart]
-    console.assert(typeof icons[0] === "function", "lucide-react のアイコンはコンポーネント（関数）のはず")
+    console.assert(UI.ja && UI.vi, "UIの二言語辞書が存在するべき");
+    console.assert(Array.isArray(initialJobs) && initialJobs.length > 0, "initialJobs は1件以上必要");
   } catch (e) {
-    console.warn("Runtime tests warning:", e)
+    console.warn("Runtime tests warning:", e);
   }
 }
 
-export default function App () {
-  const [lang, setLang] = useState('ja')
-  const t = UI[lang]
-  const [q, setQ] = useState('')
-  const [tab, setTab] = useState('all')
+export default function JobBoard() {
+  const [lang, setLang] = useState("ja");
+  const t = UI[lang];
+  const [q, setQ] = useState("");
+  const [tab, setTab] = useState("all");
 
-  useEffect(() => { devRuntimeTests() }, [])
+  useEffect(() => { devRuntimeTests(); }, []);
 
   const jobs = useMemo(() => {
-    const key = q.trim().toLowerCase()
-    return initialJobs.filter(j => {
+    const key = q.trim().toLowerCase();
+    return initialJobs.filter((j) => {
       const text = (
-        (lang === 'ja' ? j.title_ja + j.city_ja + j.desc_ja : j.title_vi + j.city_vi + j.desc_vi) +
-        ' ' + j.company + ' ' + j.tags.join(' ') + ' ' + j.salary_ja + ' ' + j.salary_vi
-      ).toLowerCase()
-      const okKey = key === '' || text.includes(key)
-      const okTab = tab === 'all' || j.tags.some(x => x.includes(tab))
-      return okKey && okTab
-    })
-  }, [q, tab, lang])
+        (lang === "ja" ? j.title_ja + j.city_ja + j.desc_ja : j.title_vi + j.city_vi + j.desc_vi) +
+        " " + j.company + " " + j.tags.join(" ") + " " + j.salary_ja + " " + j.salary_vi
+      ).toLowerCase();
+      const okKey = key === "" || text.includes(key);
+      const okTab = tab === "all" || j.tags.some((x) => x.includes(tab));
+      return okKey && okTab;
+    });
+  }, [q, tab, lang]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-100">
+    <div className="min-h-screen bg-gradient-to-b from-sky-50 via-cyan-50 to-white text-slate-800">
       {/* Header */}
-      <header className="sticky top-0 z-40 backdrop-blur bg-black/30 border-b border-white/10">
+      <header className="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-slate-200">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-400 grid place-items-center shadow-inner">
-              <Globe2 className="h-5 w-5" />
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 grid place-items-center shadow-inner">
+              <Globe2 className="h-5 w-5 text-white" />
             </div>
-            <span className="font-bold tracking-wide">{t.brand}</span>
+            <span className="font-bold tracking-wide text-slate-900">{t.brand}</span>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 text-sm opacity-90">
+            <div className="flex items-center gap-2 text-sm text-slate-700">
               <Languages className="h-4 w-4" />
               <span>{t.lang}</span>
               <div className="flex items-center gap-2">
                 <span className="text-xs opacity-80">{t.ja}</span>
-                <input
-                  type="checkbox"
-                  checked={lang === 'vi'}
-                  onChange={e => setLang(e.target.checked ? 'vi' : 'ja')}
-                  className="accent-sky-400 h-4 w-8"
-                  title="JA ⇄ VI"
-                />
+                <Switch checked={lang === "vi"} onCheckedChange={(v) => setLang(v ? "vi" : "ja")} />
                 <span className="text-xs opacity-80">{t.vi}</span>
               </div>
             </div>
-            <button className="rounded-xl px-3 py-2 bg-white/10 border border-white/10 flex items-center gap-1">
-              <Sparkles className="h-4 w-4" />
-              {t.unique}
-            </button>
+            {/* 右上の「独自ポイント」ボタンは削除 */}
           </div>
         </div>
       </header>
@@ -210,135 +152,116 @@ export default function App () {
       <section className="mx-auto max-w-6xl px-4 pt-10 pb-6">
         <div className="grid md:grid-cols-5 gap-6 items-center">
           <div className="md:col-span-3">
-            <h1 className="text-2xl md:text-4xl font-extrabold leading-tight">
+            <h1 className="text-3xl md:text-4xl font-extrabold leading-tight text-slate-900">
               {t.heroTitle}
             </h1>
-            <p className="mt-3 text-slate-300 max-w-2xl">
+            <p className="mt-3 text-slate-600 max-w-2xl">
               {t.heroBody}
             </p>
-            <div className="mt-5 flex gap-3 items-center">
-              <span className="rounded-xl px-2 py-1 text-sm bg-white/10 border border-white/10 inline-flex items-center gap-1">
-                <BadgeCheck className="h-4 w-4" /> N3+ / 特定技能 歓迎
-              </span>
-              <span className="rounded-xl px-2 py-1 text-sm bg-white/10 border border-white/10">寮・社宅あり</span>
-              <span className="rounded-xl px-2 py-1 text-sm bg-white/10 border border-white/10">土日休み</span>
-            </div>
+            {/* ヒーローのバッジ3つ（N3+ / 寮・社宅 / 土日休み）は削除 */}
           </div>
 
           <div className="md:col-span-2">
-            <div className="rounded-2xl bg白/5 border border-white/10 shadow-xl p-4 space-y-4">
-              <div className="text-base font-semibold">{t.filters}</div>
-              <input
-                placeholder={t.searchPlaceholder}
-                value={q}
-                onChange={e => setQ(e.target.value)}
-                className="w-full rounded-xl bg-white/10 border border-white/10 px-3 py-2 placeholder:text-slate-400 outline-none"
-              />
-              <div className="grid grid-cols-4 rounded-xl bg-white/10 overflow-hidden">
-                {['all','特定技能','介護','JLPT'].map(v => (
-                  <button
-                    key={v}
-                    onClick={() => setTab(v)}
-                    className={`px-3 py-2 text-sm ${tab===v ? 'bg-white/20' : ''}`}
-                  >
-                    {v === 'all' ? 'All' : v}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <Card className="bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-base font-semibold text-slate-800">{t.filters}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Input
+                  placeholder={t.searchPlaceholder}
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  className="rounded-xl bg-white border-slate-200 placeholder:text-slate-400"
+                />
+                <Tabs value={tab} onValueChange={setTab}>
+                  <TabsList className="grid grid-cols-4 rounded-xl bg-cyan-50">
+                    <TabsTrigger value="all">All</TabsTrigger>
+                    <TabsTrigger value="特定技能">特定技能</TabsTrigger>
+                    <TabsTrigger value="介護">介護</TabsTrigger>
+                    <TabsTrigger value="JLPT">JLPT</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Unique */}
-      <section className="mx-auto max-w-6xl px-4 py-2">
-        <div className="grid md:grid-cols-3 gap-4">
-          {[t.unique1, t.unique2, t.unique3].map((x, i) => {
-            const Icon = [Briefcase, Languages, LineChart][i]
-            return (
-              <div key={i} className="rounded-2xl p-4 bg-gradient-to-br from-white/10 to-white/5 border border-white/10 shadow">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 grid place-items-center rounded-xl bg-white/10">
-                    {Icon ? <Icon className="h-5 w-5" /> : null}
-                  </div>
-                  <p className="text-sm font-medium opacity-90">{x}</p>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </section>
+      {/* Unique Points セクション自体を削除 */}
 
-      {/* Jobs */}
+      {/* Job List */}
       <main className="mx-auto max-w-6xl px-4 py-8">
-        <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-          <Briefcase className="h-5 w-5" /> {t.jobs}
+        <h2 className="text-xl font-bold mb-4 flex items-center gap-2 text-slate-900">
+          <Briefcase className="h-5 w-5 text-teal-600" /> {t.jobs}
         </h2>
 
         <div className="grid md:grid-cols-2 gap-5">
-          {jobs.map(j => (
-            <div key={j.id} className="rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-              <div className="p-5 border-b border-white/10">
-                <div className="text-lg font-bold flex items-center justify-between">
-                  <span>{lang === 'ja' ? j.title_ja : j.title_vi}</span>
+          {jobs.map((j) => (
+            <Card key={j.id} className="rounded-2xl bg-white border border-slate-200 hover:bg-cyan-50 transition-colors">
+              <CardHeader>
+                <CardTitle className="text-lg font-bold flex items-center justify-between text-slate-900">
+                  <span>{lang === "ja" ? j.title_ja : j.title_vi}</span>
                   {j.visa_friendly && (
-                    <span className="rounded-xl px-2 py-1 text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-500/30 inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-4 w-4" /> {t.visaFriendly}
-                    </span>
+                    <Badge className="rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <CheckCircle2 className="h-4 w-4 mr-1" /> {t.visaFriendly}
+                    </Badge>
                   )}
+                </CardTitle>
+                <div className="mt-1 text-sm text-slate-600 flex items-center gap-2">
+                  <Building2 className="h-4 w-4 text-teal-600" /> {j.company}
                 </div>
-                <div className="mt-1 text-sm text-slate-300 flex items-center gap-2">
-                  <Building2 className="h-4 w-4" /> {j.company}
+                <div className="text-sm text-slate-600 flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-teal-600" /> {lang === "ja" ? j.city_ja : j.city_vi}
                 </div>
-                <div className="text-sm text-slate-300 flex items-center gap-2">
-                  <MapPin className="h-4 w-4" /> {lang === 'ja' ? j.city_ja : j.city_vi}
-                </div>
-              </div>
-              <div className="p-5 space-y-3">
-                <p className="text-sm text-slate-200">{lang === 'ja' ? j.desc_ja : j.desc_vi}</p>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-slate-700">
+                  {lang === "ja" ? j.desc_ja : j.desc_vi}
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {j.tags.map((tg, idx) => (
-                    <span key={idx} className="rounded-xl px-2 py-1 text-xs bg-white/10 border border-white/10">{tg}</span>
+                    <Badge key={idx} className="rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200">
+                      {tg}
+                    </Badge>
                   ))}
                 </div>
-                <div className="text-sm">
+                <div className="text-sm text-slate-700">
                   <span className="opacity-75 mr-2">{t.salary}:</span>
-                  <span>{lang === 'ja' ? j.salary_ja : j.salary_vi}</span>
+                  <span>{lang === "ja" ? j.salary_ja : j.salary_vi}</span>
                 </div>
+
                 <div className="pt-2 flex flex-wrap gap-2 text-sm">
                   {j.hotline && (
-                    <a href={`tel:${j.hotline}`} className="inline-flex items-center gap-1 rounded-xl px-3 py-2 bg-white/10 border border-white/10 hover:bg-white/20">
-                      <Phone className="h-4 w-4" /> {t.hotline}
+                    <a href={`tel:${j.hotline}`} className="inline-flex items-center gap-1 rounded-xl px-3 py-2 bg-white border border-slate-200 hover:bg-cyan-50">
+                      <Phone className="h-4 w-4 text-teal-600" /> {t.hotline}: {j.hotline}
                     </a>
                   )}
                   {j.email && (
-                    <a href={`mailto:${j.email}`} className="inline-flex items-center gap-1 rounded-xl px-3 py-2 bg-white/10 border border-white/10 hover:bg-white/20">
-                      <Mail className="h-4 w-4" /> {t.email}
+                    <a href={`mailto:${j.email}`} className="inline-flex items-center gap-1 rounded-xl px-3 py-2 bg-white border border-slate-200 hover:bg-cyan-50">
+                      <Mail className="h-4 w-4 text-teal-600" /> {t.email}: {j.email}
                     </a>
                   )}
                   {j.line && (
-                    <a href={j.line} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl px-3 py-2 bg-white/10 border border-white/10 hover:bg-white/20">
-                      <img alt="LINE" src="https://static.line-scdn.net/line_add_friends/btn/ja.png" className="h-4 w-4 object-contain" /> {t.line}
+                    <a href={j.line} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl px-3 py-2 bg-white border border-slate-200 hover:bg-cyan-50">
+                      <img alt="LINE" src="https://static.line-scdn.net/line_add_friends/btn/ja.png" className="h-4 w-4 object-contain" /> LINE
                     </a>
                   )}
                 </div>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="py-10 mt-8 border-t border-white/10">
+      <footer className="py-10 mt-8 border-t border-slate-200">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <p className="text-slate-400 text-sm">{t.footer}</p>
-            <div className="text-xs text-slate-500">
-              追加方法: src/App.jsx の initialJobs に求人オブジェクトをコピペして保存。
-            </div>
+            <p className="text-slate-500 text-sm">{t.footer}</p>
+            {/* 右下の「追加方法...」の文言は削除 */}
           </div>
         </div>
       </footer>
     </div>
-  )
+  );
 }
