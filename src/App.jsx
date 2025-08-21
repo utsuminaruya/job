@@ -19,7 +19,57 @@ const initialJobs = [
     line: "https://lin.ee/vjwhNHU",
     desc_ja: "仕事内容: 入浴・食事・排泄介助、記録。シフト制。OJTあり。",
     desc_vi: "Nội dung: hỗ trợ tắm/ăn/vệ sinh, ghi chép. Làm theo ca. Có OJT."
-  },
+  },{
+  id: "job-003",                        // 重複しないID（半角）
+  title_ja: "介護職(特定技能)",
+  title_vi: "Nhân viên chăm sóc (Kỹ năng đặc định)",
+  company: "施設名",
+  city_ja: "東京都・○○区",
+  city_vi: "Quận ○○, Tokyo",
+  tags: ["特定技能","介護","JLPT N3+","寮あり"],  // 日本語でOK（'JLPT'を含めるとフィルタに引っかかる）
+  salary_ja: "月給 230,000〜280,000円",
+  salary_vi: "Lương 230,000–280,000 yên/tháng",
+  visa_friendly: true,                  // ビザ支援ありなら true
+  hotline: "+81-90-0000-0000",
+  email: "apply@example.com",
+  line: "https://lin.ee/xxxx",          // LINE導線は必ず入れる
+  desc_ja: "仕事内容: ……",
+  desc_vi: "Nội dung: ……"
+},
+{
+  id: "job-003",
+  title_ja: "介護福祉士（正社員）",
+  title_vi: "Điều dưỡng viên phúc lợi (Nhân viên chính thức)",
+  company: "みらいケアホーム武蔵野",
+  city_ja: "東京都・武蔵野市",
+  city_vi: "TP. Musashino, Tokyo",
+  tags: ["介護","正社員","JLPT N2","夜勤あり"],
+  salary_ja: "月給 270,000〜320,000円（夜勤手当含む）",
+  salary_vi: "Lương 270,000–320,000 yên/tháng (có phụ cấp ca đêm)",
+  visa_friendly: true,
+  hotline: "+81-90-2222-3333",
+  email: "apply@mirai.example.jp",
+  line: "https://lin.ee/vjwhNHU",
+  desc_ja: "食事・入浴・排泄介助、記録。夜勤月4回程度。住宅手当あり。",
+  desc_vi: "Hỗ trợ ăn/tắm/vệ sinh, ghi chép. Ca đêm ~4 lần/tháng. Có trợ cấp nhà ở."
+},
+{
+  id: "job-004",
+  title_ja: "訪問介護（運転できる方歓迎）",
+  title_vi: "Chăm sóc tại nhà (ưu tiên biết lái xe)",
+  company: "ケアサポート横浜",
+  city_ja: "神奈川県・横浜市",
+  city_vi: "TP. Yokohama, Kanagawa",
+  tags: ["介護","日勤のみ","JLPT N3+","運転歓迎"],
+  salary_ja: "時給 1,400〜1,900円 + 交通費",
+  salary_vi: "Lương giờ 1,400–1,900 yên + phí đi lại",
+  visa_friendly: true,
+  hotline: "+81-90-7777-8888",
+  email: "entry@yokocare.example.jp",
+  line: "https://lin.ee/vjwhNHU",
+  desc_ja: "ご自宅訪問での生活支援。日勤のみ／シフト相談可。未経験可（研修有）。",
+  desc_vi: "Hỗ trợ sinh hoạt tại nhà. Chỉ ca ngày / có thể đổi ca. Không yêu cầu kinh nghiệm (được đào tạo)."
+},
   {
     id: "job-002",
     title_ja: "訪問介護スタッフ",
